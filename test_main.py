@@ -34,6 +34,12 @@ class EntryLineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             main.validate("   ")
 
+    def test_validate_rejects_surrounding_whitespace(self):
+        with self.assertRaises(ValueError):
+            main.validate(" padded line")
+        with self.assertRaises(ValueError):
+            main.validate("padded line ")
+
     def test_validate_rejects_overlong(self):
         with self.assertRaises(ValueError):
             main.validate("x" * 241)

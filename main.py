@@ -17,13 +17,19 @@ MAX_CHARS = 240
 
 
 def validate(line):
-    """Return the line if it passes the gate, else raise ValueError."""
+    """Return the line if it passes the gate, else raise ValueError.
+
+    The gate requires a single non-blank line of 1 to 240 characters
+    with no leading or trailing white space.
+    """
     if not isinstance(line, str):
         raise ValueError("entry must be text")
     if "\n" in line or "\r" in line:
         raise ValueError("entry must be a single line")
     if not line.strip():
         raise ValueError("entry must not be only white space")
+    if line != line.strip():
+        raise ValueError("entry must not have leading or trailing white space")
     if len(line) < 1 or len(line) > MAX_CHARS:
         raise ValueError("entry must be 1 to 240 characters")
     line.encode("utf-8")
